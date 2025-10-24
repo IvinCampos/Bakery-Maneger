@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>📊 Insights — Smart Bakery 4.0</h1>
+  <p>Veja aqui as análises automáticas com base nos dados históricos da padaria.</p>
+
+  <div class="kpi-boxes">
+    <div class="kpi-box">
+      <div class="kpi-title">Temperatura média (°C)</div>
+      <div class="kpi-value">{{ medias.temperatura }}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-title">Consumo médio (kWh)</div>
+      <div class="kpi-value">{{ medias.energia }}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-title">Umidade média (%)</div>
+      <div class="kpi-value">{{ medias.umidade }}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-title">Ocupação média (%)</div>
+      <div class="kpi-value">{{ medias.ocupacao }}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-title">Média de Gás (ppm)</div>
+      <div class="kpi-value">{{ medias.gas }}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-title">Média de Fumaça (ppm)</div>
+      <div class="kpi-value">{{ medias.fumaca }}</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="card"><h2>Médias comparativas</h2><canvas id="comparativoChart"></canvas></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/insights.js') }}"></script>
+{% endblock %}
